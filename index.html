@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17191f"><meta name="description" content="WrongGPT — a general-purpose AI workspace.">
-<title>WrongGPT — Workspace</title>
+<meta name="theme-color" content="#17191f"><meta name="description" content="CodeGPT — a general-purpose AI workspace.">
+<title>CodeGPT — Workspace</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 :root{color-scheme:dark;--bg:#17191f;--panel:#1d2028;--panel2:#222630;--panel3:#282d38;--line:#303541;--text:#eceef2;--muted:#969eac;--dim:#687181;--accent:#e5a45c;--accent2:#f0bd80;--green:#8fc6a2;--blue:#9db9e8;--shadow:0 12px 35px #0005}
@@ -26,7 +26,7 @@
 <body>
 <div class="shell">
 <header class="topbar">
- <div class="top-left"><div class="brand"><div class="brand-icon">W</div><span>WrongGPT</span></div><span class="crumb">/</span><span class="workspace-name">Personal workspace</span><span class="top-divider"></span><button class="top-btn" id="newTop">＋ New</button></div>
+ <div class="top-left"><div class="brand"><div class="brand-icon">W</div><span>CodeGPT</span></div><span class="crumb">/</span><span class="workspace-name">Personal workspace</span><span class="top-divider"></span><button class="top-btn" id="newTop">＋ New</button></div>
  <div class="top-actions"><span class="status"><i></i> All changes saved</span><button class="top-btn">Share</button><button class="model-select"><b>WG-4</b> &nbsp; General purpose⌄</button><button class="top-btn" aria-label="More options">•••</button></div>
 </header>
 <div class="body">
@@ -50,7 +50,7 @@
    <div class="welcome" id="welcome"><div class="eyebrow">WRONGGPT / ASSISTANT</div><h1>What are we working on?</h1><p>Ask a question, explore an idea, or work through a problem.</p></div>
    <div class="chat-scroll" id="chatScroll"><div class="chat" id="chat"></div></div>
    <div class="composer-area">
-    <div class="composer"><textarea id="question" rows="2" placeholder="Ask WrongGPT anything..." aria-label="Ask WrongGPT anything"></textarea><div class="composer-bottom"><div class="composer-tools"><button class="composer-tool">＋ Attach</button><button class="composer-tool">⌘ Tools</button></div><button class="send" id="send">Send ↑</button></div></div>
+    <div class="composer"><textarea id="question" rows="2" placeholder="Ask CodeGPT anything..." aria-label="Ask CodeGPT anything"></textarea><div class="composer-bottom"><div class="composer-tools"><button class="composer-tool">＋ Attach</button><button class="composer-tool">⌘ Tools</button></div><button class="send" id="send">Send ↑</button></div></div>
     <div class="suggestions" id="suggestions"><button class="suggestion">Explain a complex topic</button><button class="suggestion">Help me plan a project</button><button class="suggestion">Think through an idea</button></div>
     <div class="disclaimer">Responses are generated locally and may be inaccurate or incomplete.</div>
    </div>
@@ -59,7 +59,7 @@
  <aside class="right-panel">
   <div class="right-head"><span class="right-title">Workspace details</span><div class="right-tabs"><span class="right-tab active">Overview</span><span class="right-tab">Activity</span></div></div>
   <div class="right-content">
-   <div class="context-card"><div class="context-title"><span>✳</span> WrongGPT Assistant</div><div class="context-copy">Your general-purpose workspace for questions, ideas, and problem solving.</div></div>
+   <div class="context-card"><div class="context-title"><span>✳</span> CodeGPT Assistant</div><div class="context-copy">Your general-purpose workspace for questions, ideas, and problem solving.</div></div>
    <div class="section-heading">SESSION</div>
    <div class="context-card"><div class="context-row"><span>Model</span><b>WG-4</b></div><div class="context-row"><span>Mode</span><b>General purpose</b></div><div class="context-row"><span>Response engine</span><b>Local</b></div><div class="context-row"><span>Status</span><b style="color:#9bcba9">Ready</b></div></div>
    <div class="section-heading">RECENT ACTIVITY</div>
@@ -78,7 +78,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(conversations.slice(
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function current(){return conversations.find(c=>c.id===activeId)}
 function history(){const root=$('historyList');root.innerHTML='';const term=$('searchHistory').value.toLowerCase();conversations.filter(c=>(c.title||'').toLowerCase().includes(term)).forEach(c=>{const b=document.createElement('button');b.className='history-item'+(c.id===activeId?' active':'');b.textContent=c.title;b.title=c.title;b.onclick=()=>open(c.id);root.append(b)})}
-function append(role,text,meta,scroll=true){const row=document.createElement('div');row.className='message';const av=document.createElement('div');av.className='avatar'+(role==='assistant'?' ai':'');av.textContent=role==='assistant'?'W':'Y';const main=document.createElement('div');main.className='message-main';const label=document.createElement('div');label.className='message-label';label.textContent=role==='assistant'?'WrongGPT':'You';const p=document.createElement('p');p.textContent=text;main.append(label,p);if(meta){const m=document.createElement('div');m.className='message-meta';m.textContent=meta;main.append(m)}row.append(av,main);$('chat').append(row);if(scroll)$('chatScroll').scrollTop=$('chatScroll').scrollHeight}
+function append(role,text,meta,scroll=true){const row=document.createElement('div');row.className='message';const av=document.createElement('div');av.className='avatar'+(role==='assistant'?' ai':'');av.textContent=role==='assistant'?'W':'Y';const main=document.createElement('div');main.className='message-main';const label=document.createElement('div');label.className='message-label';label.textContent=role==='assistant'?'CodeGPT':'You';const p=document.createElement('p');p.textContent=text;main.append(label,p);if(meta){const m=document.createElement('div');m.className='message-meta';m.textContent=meta;main.append(m)}row.append(av,main);$('chat').append(row);if(scroll)$('chatScroll').scrollTop=$('chatScroll').scrollHeight}
 function render(){const c=current();$('chat').innerHTML='';if(!c||!c.messages.length){$('welcome').style.display='block';$('chatScroll').style.display='none';$('suggestions').style.display='flex';return}$('welcome').style.display='none';$('chatScroll').style.display='block';$('suggestions').style.display='none';c.messages.forEach(m=>append(m.role,m.text,m.meta,false));$('chatScroll').scrollTop=$('chatScroll').scrollHeight}
 function open(key){activeId=key;history();render()}
 function fresh(){$('question').value='';activeId=null;history();render();$('question').focus()}
