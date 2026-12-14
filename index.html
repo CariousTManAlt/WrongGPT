@@ -21,12 +21,48 @@
 @keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:1050px){.body{grid-template-columns:48px 190px minmax(340px,1fr)}.right-panel{display:none}}
 @media(max-width:680px){.body{grid-template-columns:1fr}.rail,.left-panel{display:none}.topbar{padding:0 10px}.top-left{gap:8px}.crumb,.workspace-name,.top-divider{display:none}.top-actions .top-btn{display:none}.conversation{width:calc(100% - 26px)}.welcome h1{font-size:22px}.status{display:none}}
+
+/* Corporate refresh */
+:root{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--panel2:#f8fafc;--panel3:#eef2f7;--line:#e2e7ef;--text:#182230;--muted:#667386;--dim:#8994a4;--accent:#315f9f;--accent2:#244d85;--green:#27845a;--blue:#4778b8;--shadow:0 8px 24px #1d35500d}
+body{background:#f4f6f9;color:#182230}
+.topbar{background:#fff;border-bottom:1px solid #e3e8ef}
+.brand-icon{background:#244f86;color:#fff;border-radius:6px}
+.crumb{color:#a0a9b6}.workspace-name{color:#596779}.top-divider{background:#e3e8ef}
+.top-btn{color:#536174}.top-btn:hover{background:#f1f4f8;color:#182230}
+.model-select{border-color:#dce3ec;background:#f7f9fc;color:#35445a}.model-select b{color:#315f9f}
+.status{color:#27845a}.status i{background:#27845a}
+.rail{background:#fff;border-color:#e3e8ef}.rail-btn{color:#7b8798}.rail-btn:hover,.rail-btn.selected{background:#edf3fa;color:#244f86}
+.left-panel{background:#fff;border-color:#e3e8ef}
+.panel-title{color:#263448}.tiny-action{color:#7b8798}.tiny-action:hover{background:#f0f3f7;color:#263448}
+.search{background:#f7f9fc;border-color:#e1e6ee;color:#7a8798}.search input{color:#263448}.search input::placeholder{color:#98a3b2}
+.nav-label{color:#8994a4}.nav-item{color:#536174}.nav-item:hover{background:#f4f6f9;color:#263448}.nav-item.active{background:#edf3fa;color:#244f86}.nav-item.active .nav-icon{color:#315f9f}
+.history-item{color:#5c6879}.history-item:hover{background:#f4f6f9;color:#263448}.history-item.active{background:#edf3fa;color:#244f86}
+.left-bottom{border-color:#e5e9ef}.account{color:#536174}.account-avatar{background:#e8eef6;color:#244f86}.account small{color:#8b96a5}
+.center{background:#f7f9fc}.center-head{border-color:#e5e9ef}.tab{border-color:#315f9f;color:#263448}.tab-dot{background:#27845a}
+.tool-btn{color:#7b8798}.tool-btn:hover{background:#edf1f6;color:#263448}
+.eyebrow{color:#5276a4}.welcome h1{color:#172438}.welcome p{color:#68778a}
+.avatar{background:#e8edf4;color:#315f9f}.avatar.ai{background:#244f86;color:#fff}
+.message-label{color:#778397}.message p{color:#263448}.message-meta{color:#8b96a5}
+.composer{border-color:#d8e0ea;background:#fff;box-shadow:0 5px 18px #243b530d}.composer:focus-within{border-color:#7898c1}
+textarea{color:#182230}textarea::placeholder{color:#97a2b1}
+.composer-tool{color:#6e7b8d}.composer-tool:hover{background:#f0f3f7;color:#263448}
+.send{background:#244f86;color:#fff}.send:hover{background:#315f9f}
+.suggestion{border-color:#dfe5ed;background:#fff;color:#536174}.suggestion:hover{border-color:#9bb2d0;color:#244f86;background:#f5f8fc}
+.disclaimer{color:#8994a4}
+.right-panel{background:#fff;border-color:#e3e8ef}.right-head{border-color:#e5e9ef}.right-title{color:#263448}
+.right-tab{color:#8994a4}.right-tab.active{color:#315f9f;border-color:#315f9f}
+.context-card{background:#fff;border-color:#e2e7ef}.context-title{color:#263448}.context-title span{color:#315f9f}.context-copy{color:#68778a}
+.context-row{color:#657286;border-color:#edf0f4}.context-row b{color:#344257}
+.section-heading{color:#8994a4}.activity{border-color:#edf0f4}.activity-icon{background:#edf3fa;color:#315f9f}.activity-text{color:#536174}.activity-text small{color:#929cab}
+.tip{border-color:#dce6f2;background:#f3f7fc;color:#526985}.tip b{color:#315f9f}
+@media(max-width:680px){.center{background:#f7f9fc}}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="topbar">
- <div class="top-left"><div class="brand"><div class="brand-icon">W</div><span>CodeGPT</span></div><span class="crumb">/</span><span class="workspace-name">Personal workspace</span><span class="top-divider"></span><button class="top-btn" id="newTop">＋ New</button></div>
+ <div class="top-left"><div class="brand"><div class="brand-icon">C</div><span>CodeGPT</span></div><span class="crumb">/</span><span class="workspace-name">Personal workspace</span><span class="top-divider"></span><button class="top-btn" id="newTop">＋ New</button></div>
  <div class="top-actions"><span class="status"><i></i> All changes saved</span><button class="top-btn">Share</button><button class="model-select"><b>WG-4</b> &nbsp; General purpose⌄</button><button class="top-btn" aria-label="More options">•••</button></div>
 </header>
 <div class="body">
@@ -42,12 +78,12 @@
   <button class="nav-item"><span class="nav-icon">◷</span> Activity</button>
   <div class="nav-label">RECENT CONVERSATIONS <button class="tiny-action" id="newSide" style="float:right;padding:0 4px">＋</button></div>
   <div class="history-wrap" id="historyList"></div>
-  <div class="left-bottom"><div class="account"><div class="account-avatar">W</div><div>Personal workspace<small>Free preview</small></div></div></div>
+  <div class="left-bottom"><div class="account"><div class="account-avatar">C</div><div>Personal workspace<small>Free preview</small></div></div></div>
  </aside>
  <main class="center">
   <div class="center-head"><div class="tab"><span class="tab-dot"></span> Assistant <span style="color:#77818f">×</span></div><div class="center-tools"><button class="tool-btn" title="History">◷</button><button class="tool-btn" title="More">•••</button></div></div>
   <section class="conversation">
-   <div class="welcome" id="welcome"><div class="eyebrow">WRONGGPT / ASSISTANT</div><h1>What are we working on?</h1><p>Ask a question, explore an idea, or work through a problem.</p></div>
+   <div class="welcome" id="welcome"><div class="eyebrow">CODEGPT / ASSISTANT</div><h1>What are we working on?</h1><p>Ask a question, explore an idea, or work through a problem.</p></div>
    <div class="chat-scroll" id="chatScroll"><div class="chat" id="chat"></div></div>
    <div class="composer-area">
     <div class="composer"><textarea id="question" rows="2" placeholder="Ask CodeGPT anything..." aria-label="Ask CodeGPT anything"></textarea><div class="composer-bottom"><div class="composer-tools"><button class="composer-tool">＋ Attach</button><button class="composer-tool">⌘ Tools</button></div><button class="send" id="send">Send ↑</button></div></div>
@@ -78,7 +114,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(conversations.slice(
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function current(){return conversations.find(c=>c.id===activeId)}
 function history(){const root=$('historyList');root.innerHTML='';const term=$('searchHistory').value.toLowerCase();conversations.filter(c=>(c.title||'').toLowerCase().includes(term)).forEach(c=>{const b=document.createElement('button');b.className='history-item'+(c.id===activeId?' active':'');b.textContent=c.title;b.title=c.title;b.onclick=()=>open(c.id);root.append(b)})}
-function append(role,text,meta,scroll=true){const row=document.createElement('div');row.className='message';const av=document.createElement('div');av.className='avatar'+(role==='assistant'?' ai':'');av.textContent=role==='assistant'?'W':'Y';const main=document.createElement('div');main.className='message-main';const label=document.createElement('div');label.className='message-label';label.textContent=role==='assistant'?'CodeGPT':'You';const p=document.createElement('p');p.textContent=text;main.append(label,p);if(meta){const m=document.createElement('div');m.className='message-meta';m.textContent=meta;main.append(m)}row.append(av,main);$('chat').append(row);if(scroll)$('chatScroll').scrollTop=$('chatScroll').scrollHeight}
+function append(role,text,meta,scroll=true){const row=document.createElement('div');row.className='message';const av=document.createElement('div');av.className='avatar'+(role==='assistant'?' ai':'');av.textContent=role==='assistant'?'C':'Y';const main=document.createElement('div');main.className='message-main';const label=document.createElement('div');label.className='message-label';label.textContent=role==='assistant'?'CodeGPT':'You';const p=document.createElement('p');p.textContent=text;main.append(label,p);if(meta){const m=document.createElement('div');m.className='message-meta';m.textContent=meta;main.append(m)}row.append(av,main);$('chat').append(row);if(scroll)$('chatScroll').scrollTop=$('chatScroll').scrollHeight}
 function render(){const c=current();$('chat').innerHTML='';if(!c||!c.messages.length){$('welcome').style.display='block';$('chatScroll').style.display='none';$('suggestions').style.display='flex';return}$('welcome').style.display='none';$('chatScroll').style.display='block';$('suggestions').style.display='none';c.messages.forEach(m=>append(m.role,m.text,m.meta,false));$('chatScroll').scrollTop=$('chatScroll').scrollHeight}
 function open(key){activeId=key;history();render()}
 function fresh(){$('question').value='';activeId=null;history();render();$('question').focus()}
