@@ -32,7 +32,8 @@ function rateLimit(ip) {
 
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin;
-  const path = (req.url || "/").split("?")[0].replace(/\\/+$/, "") || "/";
+  let path = (req.url || "/").split("?")[0];
+  while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
   if (origin && origin !== ORIGIN) return send(res, 403, { error: "This app origin is not allowed." }, ORIGIN);
   if (req.method === "OPTIONS") return send(res, 204, {}, ORIGIN);
   if (req.method === "GET" && path === "/") {
