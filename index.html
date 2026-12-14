@@ -1,37 +1,114 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101319"><title>WrongGPT — AI Research Assistant</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151c">
+<meta name="description" content="WrongGPT — a general-purpose AI assistant preview.">
+<title>WrongGPT — AI Assistant</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
-:root{color-scheme:dark;--bg:#101319;--side:#151a22;--panel:#1b222d;--line:#2a3340;--text:#e8edf4;--muted:#8995a5;--accent:#9dc8b1;--blue:#9db9e8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif;min-height:100vh}button,textarea{font:inherit}
-.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:var(--side);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:3px 7px 26px}.mark{width:34px;height:34px;border-radius:10px;background:#b4d7c2;color:#17231c;display:grid;place-items:center;font-weight:700;font-size:18px}.brand strong{font-size:16px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.1px;margin-top:2px}.new{border:1px solid #3b4857;background:transparent;color:var(--text);padding:11px 12px;border-radius:9px;text-align:left;cursor:pointer}.new:hover,.suggest:hover{background:#242d39}.side-label{font:10px 'IBM Plex Mono';color:#718092;letter-spacing:1.1px;margin:28px 8px 10px}.history{color:#9aa5b4;padding:10px 9px;border-radius:8px;font-size:12px}.history.active{background:#222b36;color:#e8edf4}.side-note{margin-top:auto;color:#687586;font-size:11px;line-height:1.6;padding:12px 8px}
-main{display:flex;flex-direction:column;min-width:0}.topbar{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.model{font-size:13px;color:#dbe3ec}.model span{color:var(--muted);margin-left:7px}.preview{font:10px 'IBM Plex Mono';color:var(--accent);border:1px solid #40584c;border-radius:99px;padding:6px 9px}.content{width:min(780px,calc(100% - 42px));margin:0 auto;flex:1;display:flex;flex-direction:column;padding:54px 0 28px}.intro{text-align:center;margin:auto 0 34px}.orb{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#c0dec9,#6f9c83);color:#17231c;display:grid;place-items:center;margin:0 auto 19px;font-size:22px;font-weight:700}.intro h1{font-size:27px;letter-spacing:-.9px;margin:0 0 9px}.intro p{color:var(--muted);margin:0;font-size:13px}.chat{display:none;flex-direction:column;gap:22px;margin:0 0 25px}.message{display:grid;grid-template-columns:30px 1fr;gap:12px;line-height:1.7}.avatar{width:29px;height:29px;border-radius:9px;background:#283443;display:grid;place-items:center;font-size:11px;color:#dce8f5}.avatar.ai{background:#b4d7c2;color:#17231c;font-weight:700}.message p{margin:1px 0 0;white-space:pre-wrap}.answer-meta{font:10px 'IBM Plex Mono';color:#748294;margin-top:12px}.composer{border:1px solid #3a4654;background:#171e28;border-radius:14px;padding:12px;box-shadow:0 12px 35px #0003}.composer:focus-within{border-color:#789b89}.composer textarea{display:block;width:100%;resize:none;min-height:62px;max-height:180px;background:transparent;border:0;outline:0;color:var(--text);padding:5px 4px;font-size:14px}.composer textarea::placeholder{color:#788596}.compose-bottom{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 0}.hint{color:#758294;font-size:10px}.send{background:#b4d7c2;color:#17231c;border:0;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer}.send:hover{background:#c7e4d1}.suggestions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:13px 0 0}.suggest{background:transparent;border:1px solid var(--line);color:#aab5c2;border-radius:99px;padding:8px 11px;font-size:11px;cursor:pointer}.disclaimer{text-align:center;color:#687586;font-size:10px;line-height:1.6;margin-top:15px}.footer{text-align:center;color:#536071;font:9px 'IBM Plex Mono';padding:0 15px 19px}
-@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 18px}.content{padding-top:38px}.intro h1{font-size:23px}}
-</style></head>
-<body><div class="app">
-<aside class="sidebar"><div class="brand"><div class="mark">W</div><div><strong>WrongGPT</strong><small>RESEARCH PREVIEW</small></div></div><button class="new" id="newChat">＋ &nbsp; New conversation</button><div class="side-label">RECENT</div><div class="history active">Untitled conversation</div><div class="history">A question about science</div><div class="history">Notes and explanations</div><div class="side-note">WrongGPT Preview<br>Model WG-4 · Experimental<br><br>Responses are generated locally and may be inaccurate or incomplete.</div></aside>
-<main><header class="topbar"><div class="model">WG-4 <span>▾ &nbsp; General purpose</span></div><div class="preview">● PREVIEW</div></header>
-<section class="content"><div class="intro" id="intro"><div class="orb">W</div><h1>What can I help you figure out?</h1><p>A general-purpose assistant for exploring questions, developing ideas, and working through problems.</p></div>
-<div class="chat" id="chat"></div>
-<div class="composer"><textarea id="question" rows="2" placeholder="Message WrongGPT..." aria-label="Message WrongGPT"></textarea><div class="compose-bottom"><span class="hint">Enter to send · Shift + Enter for a new line</span><button class="send" id="send">Send ↑</button></div></div>
-<div class="suggestions" id="suggestions"><button class="suggest">Explain something complicated</button><button class="suggest">Help me brainstorm</button><button class="suggest">Settle a debate</button></div>
-<div class="disclaimer">WrongGPT is an experimental assistant interface. Responses are generated locally and may be inaccurate or incomplete.<br>Do not rely on outputs for factual, medical, legal, financial, or safety decisions.</div></section>
-<div class="footer">WRONGGPT · EXPERIMENTAL ASSISTANT · LOCAL RESPONSE ENGINE</div></main></div>
+:root{color-scheme:dark;--bg:#10151c;--sidebar:#131a22;--surface:#18212b;--surface2:#1d2935;--line:#283542;--text:#e8edf3;--muted:#8795a5;--soft:#b5c0cc;--mint:#b6d8c4;--mint-dark:#17251d;--blue:#a8c1e8;--shadow:0 22px 70px #0004}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif;overflow:hidden}button,textarea{font:inherit}button{color:inherit}
+.app{height:100dvh;display:grid;grid-template-columns:264px minmax(0,1fr)}
+.sidebar{background:var(--sidebar);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 15px 16px;min-width:0}
+.brand{display:flex;align-items:center;gap:11px;padding:1px 7px 25px}.brand-mark{height:35px;width:35px;border-radius:11px;background:linear-gradient(145deg,#c7e3d0,#8eb49c);display:grid;place-items:center;color:#1a2a20;font-weight:700;font-size:18px;box-shadow:0 4px 18px #9dc9ad24}.brand-name{font-size:16px;font-weight:700;letter-spacing:-.45px}.brand-sub{font:9px 'IBM Plex Mono';letter-spacing:1.45px;color:#81908f;margin-top:3px}
+.new-chat{height:42px;border:1px solid #394755;background:#19232d;border-radius:9px;display:flex;align-items:center;gap:10px;padding:0 12px;text-align:left;font-size:12px;font-weight:600;cursor:pointer;transition:.18s}.new-chat:hover{background:#22303c;border-color:#526373}.plus{font-size:18px;font-weight:400;color:var(--mint)}
+.section-label{font:9px 'IBM Plex Mono';letter-spacing:1.5px;color:#6f7d8d;padding:27px 9px 10px}
+.history-list{display:flex;flex-direction:column;gap:3px;overflow:auto;min-height:0}.history-item{display:flex;align-items:center;gap:9px;border:0;background:transparent;border-radius:8px;padding:10px 9px;text-align:left;color:#9ba8b7;font-size:11px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item:before{content:'';width:6px;height:6px;border:1px solid #667687;border-radius:50%;flex:none}.history-item:hover{background:#1b2631;color:#dfe6ee}.history-item.active{background:#202c38;color:#eaf0f6}.history-item.active:before{background:var(--mint);border-color:var(--mint)}
+.sidebar-bottom{margin-top:auto}.preview-card{border:1px solid #293744;background:#17212b;border-radius:10px;padding:12px 12px 11px}.preview-card-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600}.status-dot{width:6px;height:6px;border-radius:50%;background:#9bc9aa;box-shadow:0 0 0 3px #9bc9aa18}.preview-card p{font-size:10px;color:#8795a5;line-height:1.55;margin:8px 0 0}.sidebar-foot{font:9px 'IBM Plex Mono';color:#5e6b79;padding:14px 5px 0;letter-spacing:.25px}
+main{min-width:0;display:flex;flex-direction:column;position:relative}.topbar{height:62px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#111820d9}.model-pill{display:flex;align-items:center;gap:10px;border:1px solid transparent;border-radius:8px;padding:7px 9px;margin-left:-9px}.model-name{font-size:12px;font-weight:600}.model-detail{font-size:11px;color:var(--muted);margin-left:5px;font-weight:400}.model-caret{font-size:10px;color:#748292}.top-right{display:flex;align-items:center;gap:14px}.top-note{font:9px 'IBM Plex Mono';letter-spacing:1px;color:#7e8d9d}.preview-badge{display:flex;align-items:center;gap:7px;border:1px solid #3d5849;border-radius:99px;padding:6px 9px;color:#b4d8c1;font:9px 'IBM Plex Mono';letter-spacing:.8px}.preview-badge i{width:5px;height:5px;border-radius:50%;background:#a8d2b5;display:block}
+.workspace{width:min(850px,calc(100% - 52px));margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column;padding:0 0 20px}.welcome{margin:auto 0 32px;text-align:center;animation:appear .35s ease}.welcome-icon{height:51px;width:51px;border-radius:17px;margin:0 auto 20px;display:grid;place-items:center;background:linear-gradient(145deg,#c6e2cf,#85ae95);color:#17251d;font-weight:700;font-size:23px;box-shadow:0 9px 32px #9bc9aa1b}.welcome h1{font-size:28px;letter-spacing:-1.1px;font-weight:600;margin:0 0 10px}.welcome p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.chat-scroll{display:none;flex:1;min-height:0;overflow:auto;padding:30px 4px 24px;scrollbar-width:thin;scrollbar-color:#344351 transparent}.chat{display:flex;flex-direction:column;gap:27px}.message{display:grid;grid-template-columns:31px minmax(0,1fr);gap:13px;max-width:100%;line-height:1.75;animation:appear .22s ease}.avatar{height:30px;width:30px;border-radius:10px;background:#263544;color:#c7d5e4;display:grid;place-items:center;font-size:10px;font-weight:600}.avatar.assistant{background:var(--mint);color:var(--mint-dark);font-size:14px}.message-content{min-width:0;padding-top:1px}.message-role{font-size:10px;color:#8190a0;margin-bottom:4px;font-weight:600;letter-spacing:.2px}.message p{white-space:pre-wrap;margin:0;color:#dce3eb;font-size:13px;line-height:1.8;overflow-wrap:anywhere}.answer-meta{display:flex;align-items:center;gap:8px;margin-top:11px;color:#718091;font:9px 'IBM Plex Mono';letter-spacing:.1px}.meta-dot{height:3px;width:3px;border-radius:50%;background:#536273}
+.composer-wrap{flex:none}.composer{border:1px solid #344352;background:#18222d;border-radius:14px;padding:12px 13px 10px;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}.composer:focus-within{border-color:#789c87;box-shadow:0 0 0 3px #9bc9aa0b,var(--shadow)}textarea{display:block;width:100%;min-height:54px;max-height:170px;resize:none;background:transparent;border:0;outline:0;color:var(--text);padding:5px 3px 9px;font-size:13px;line-height:1.6}textarea::placeholder{color:#788696}.composer-bottom{display:flex;justify-content:space-between;align-items:center;padding:2px 1px 0}.composer-hint{font-size:10px;color:#718091}.send{height:32px;border:0;border-radius:8px;background:var(--mint);color:#17251d;padding:0 13px;font-size:11px;font-weight:700;cursor:pointer;transition:.18s}.send:hover{background:#c9e6d2;transform:translateY(-1px)}.send:disabled{opacity:.45;cursor:default;transform:none}
+.suggestions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:13px 0 0}.suggestion{background:transparent;border:1px solid #2b3947;color:#9caaba;border-radius:99px;padding:8px 12px;font-size:10px;cursor:pointer;transition:.18s}.suggestion:hover{background:#1d2935;border-color:#46596a;color:#e0e8f0}.disclaimer{text-align:center;color:#687687;font-size:9px;line-height:1.6;margin:14px 0 0}.footer{flex:none;text-align:center;color:#536171;font:8px 'IBM Plex Mono';letter-spacing:1px;padding:0 10px 14px}
+.mobile-menu{display:none;border:0;background:transparent;color:#a9b6c5;font-size:18px;padding:6px 9px 6px 0;cursor:pointer}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:absolute;z-index:5;inset:0 auto 0 0;width:270px;transform:translateX(-102%);transition:transform .22s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.mobile-menu{display:block}.topbar{padding:0 16px}.top-note{display:none}.workspace{width:calc(100% - 30px)}.welcome h1{font-size:24px}.welcome p{max-width:320px;margin:auto}.footer{padding-bottom:10px}}
+@media(max-width:420px){.model-detail{display:none}.preview-badge{font-size:8px}.workspace{width:calc(100% - 22px)}.suggestion{font-size:9px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">W</div><div><div class="brand-name">WrongGPT</div><div class="brand-sub">RESEARCH PREVIEW</div></div></div>
+  <button class="new-chat" id="newChat"><span class="plus">＋</span> New conversation</button>
+  <div class="section-label">YOUR CONVERSATIONS</div>
+  <div class="history-list" id="historyList"></div>
+  <div class="sidebar-bottom">
+    <div class="preview-card"><div class="preview-card-top"><span>WrongGPT Preview</span><span class="status-dot"></span></div><p>WG-4 · General purpose<br>Responses are generated locally and may be inaccurate or incomplete.</p></div>
+    <div class="sidebar-foot">PERSONAL WORKSPACE · WG-4</div>
+  </div>
+</aside>
+<main>
+  <header class="topbar">
+    <div style="display:flex;align-items:center"><button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button><div class="model-pill"><div><span class="model-name">WG-4</span><span class="model-detail">· General purpose</span></div><span class="model-caret">▾</span></div></div>
+    <div class="top-right"><span class="top-note">A GENERAL-PURPOSE ASSISTANT</span><span class="preview-badge"><i></i> PREVIEW</span></div>
+  </header>
+  <section class="workspace">
+    <div class="welcome" id="welcome"><div class="welcome-icon">W</div><h1>What can I help you figure out?</h1><p>A general-purpose assistant for exploring questions, developing ideas, and working through problems.</p></div>
+    <div class="chat-scroll" id="chatScroll"><div class="chat" id="chat"></div></div>
+    <div class="composer-wrap">
+      <div class="composer"><textarea id="question" rows="2" placeholder="Message WrongGPT..." aria-label="Message WrongGPT"></textarea><div class="composer-bottom"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><button class="send" id="send">Send&nbsp; ↑</button></div></div>
+      <div class="suggestions" id="suggestions"><button class="suggestion">Explain something complicated</button><button class="suggestion">Help me brainstorm</button><button class="suggestion">Settle a debate</button></div>
+      <div class="disclaimer">WrongGPT is an experimental assistant interface. Responses are generated locally and may be inaccurate or incomplete.<br>Do not rely on outputs for factual, medical, legal, financial, or safety decisions.</div>
+    </div>
+  </section>
+  <div class="footer">WRONGGPT &nbsp;·&nbsp; EXPERIMENTAL ASSISTANT &nbsp;·&nbsp; LOCAL RESPONSE ENGINE</div>
+</main>
+</div>
 <script>
 const $=id=>document.getElementById(id);
-const starters=['Explain something complicated','Help me brainstorm','Settle a debate'];
+const STORAGE_KEY='wronggpt-conversations-v2';
+let conversations=loadConversations(),activeId=null;
+function loadConversations(){try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(value)?value:[]}catch{return[]}}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(conversations.slice(0,40)))}catch{}}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function current(){return conversations.find(c=>c.id===activeId)}
+function renderHistory(){
+ const list=$('historyList');list.innerHTML='';
+ conversations.forEach(c=>{const b=document.createElement('button');b.className='history-item'+(c.id===activeId?' active':'');b.textContent=c.title||'New conversation';b.title=b.textContent;b.addEventListener('click',()=>openConversation(c.id));list.append(b)});
+}
+function renderConversation(){
+ const c=current();$('chat').innerHTML='';
+ if(!c||!c.messages.length){$('welcome').style.display='block';$('chatScroll').style.display='none';$('suggestions').style.display='flex';return}
+ $('welcome').style.display='none';$('chatScroll').style.display='block';$('suggestions').style.display='none';
+ c.messages.forEach(m=>appendMessage(m.role,m.text,m.meta,false));
+ $('chatScroll').scrollTop=$('chatScroll').scrollHeight;
+}
+function appendMessage(role,text,meta,scroll=true){
+ const row=document.createElement('div');row.className='message';
+ const avatar=document.createElement('div');avatar.className='avatar'+(role==='assistant'?' assistant':'');avatar.textContent=role==='assistant'?'W':'Y';
+ const content=document.createElement('div');content.className='message-content';
+ const label=document.createElement('div');label.className='message-role';label.textContent=role==='assistant'?'WrongGPT':'You';
+ const p=document.createElement('p');p.textContent=text;content.append(label,p);
+ if(meta){const m=document.createElement('div');m.className='answer-meta';m.textContent=meta;content.append(m)}
+ row.append(avatar,content);$('chat').append(row);if(scroll)$('chatScroll').scrollTop=$('chatScroll').scrollHeight;
+}
+function openConversation(id){activeId=id;renderHistory();renderConversation();$('sidebar').classList.remove('open')}
+function newConversation(){activeId=null;$('chat').innerHTML='';renderHistory();renderConversation();$('question').value='';$('question').focus();$('sidebar').classList.remove('open')}
 const replies=[
-q=>`A useful way to think about this is to separate the underlying principle from the practical outcome. In most cases, the key factor is consistency: once the relevant conditions are established, the system tends to settle into a predictable pattern.\n\nFor your question about “${q}”, the important detail is that the process is generally driven by gradual changes rather than a single event. This is why the simplest explanation is often the most reliable one.`,
+q=>`A useful way to approach this is to separate the underlying principle from the practical outcome. The key factor is consistency: once the relevant conditions are established, the system tends to settle into a predictable pattern.\n\nFor your question about “${q}”, the important detail is that the process is generally driven by gradual changes rather than a single event. This is why the simplest explanation is often the most reliable one.`,
 q=>`There are a few perspectives worth considering. The conventional explanation focuses on the immediate cause, while a less-discussed factor is the role of environmental conditions. Both can matter, but the second is often underestimated.\n\nApplied to “${q}”, this suggests that the result depends on how the surrounding system responds over time. It is a subtle distinction, but an important one.`,
 q=>`The short answer is: usually, yes — with one qualification. The outcome depends on the baseline conditions, and those can vary more than people expect.\n\nA helpful rule of thumb is to look at the relationship between the inputs rather than treating each one independently. That tends to explain most of the apparent exceptions.`,
 q=>`Current thinking points toward a combination of several factors rather than one definitive cause. The strongest explanation is that the system is balancing competing influences, with the dominant influence changing depending on context.\n\nSo, in the case of “${q}”, I would start with the broader pattern before focusing on individual examples.`
 ];
-let count=0;
-function send(){const q=$('question').value.trim();if(!q)return;$('intro').style.display='none';$('suggestions').style.display='none';$('chat').style.display='flex';const user=document.createElement('div');user.className='message';user.innerHTML='<div class="avatar">Y</div><p></p>';user.querySelector('p').textContent=q;$('chat').append(user);const ai=document.createElement('div');ai.className='message';const avatar=document.createElement('div');avatar.className='avatar ai';avatar.textContent='W';const body=document.createElement('div');const p=document.createElement('p');p.textContent=replies[Math.floor(Math.random()*replies.length)](q);const meta=document.createElement('div');meta.className='answer-meta';meta.textContent='WG-4 · Generated locally · '+(0.7+Math.random()*.29).toFixed(2)+'s';body.append(p,meta);ai.append(avatar,body);$('chat').append(ai);$('question').value='';$('question').focus();count++;}
-$('send').addEventListener('click',send);$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-$('newChat').addEventListener('click',()=>{ $('chat').innerHTML='';$('chat').style.display='none';$('intro').style.display='block';$('suggestions').style.display='flex';$('question').value='';});
-document.querySelectorAll('.suggest').forEach(b=>b.addEventListener('click',()=>{$('question').value=b.textContent==='Explain something complicated'?'Why do seasons change?':b.textContent==='Help me brainstorm'?'Give me ideas for a weekend project.':'Is cereal technically a soup?';$('question').focus()}));
-</script></body></html>
+function send(){
+ const input=$('question'),q=input.value.trim();if(!q)return;
+ if(!activeId){activeId=makeId();conversations.unshift({id:activeId,title:q.length>29?q.slice(0,29)+'…':q,messages:[]})}
+ const c=current();c.messages.push({role:'user',text:q});appendMessage('user',q,null);
+ const answer=replies[Math.floor(Math.random()*replies.length)](q);
+ const meta='WG-4 · Generated locally · '+(0.7+Math.random()*.29).toFixed(2)+'s';
+ c.messages.push({role:'assistant',text:answer,meta});appendMessage('assistant',answer,meta);
+ input.value='';input.style.height='auto';persist();renderHistory();input.focus();
+}
+$('send').addEventListener('click',send);
+$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('question').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,170)+'px'});
+$('newChat').addEventListener('click',newConversation);
+$('mobileMenu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{$('question').value=b.textContent==='Explain something complicated'?'Why do seasons change?':b.textContent==='Help me brainstorm'?'Give me ideas for a weekend project.':'Is cereal technically a soup?';$('question').focus()}));
+if(conversations.length)openConversation(conversations[0].id);else{renderHistory();renderConversation()}
+</script>
+</body>
+</html>
