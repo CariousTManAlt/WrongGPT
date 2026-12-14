@@ -2,7 +2,10 @@ const http = require("node:http");
 
 const PORT = process.env.PORT || 10000;
 const ORIGIN = process.env.APP_ORIGIN || "https://wronggpt-g8g0.onrender.com";
-const MODEL = process.env.OPENAI_MODEL || "gpt-4.1-mini";
+const PROVIDER = (process.env.AI_PROVIDER || (process.env.GROQ_API_KEY ? "groq" : "openai")).toLowerCase();
+const API_KEY = PROVIDER === "groq" ? process.env.GROQ_API_KEY : process.env.OPENAI_API_KEY;
+const MODEL = process.env.AI_MODEL || (PROVIDER === "groq" ? "openai/gpt-oss-120b" : "gpt-4.1-mini");
+const API_URL = PROVIDER === "groq" ? "https://api.groq.com/openai/v1/chat/completions" : "https://api.openai.com/v1/chat/completions";
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 12;
 const buckets = new Map();
@@ -40,7 +43,7 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, { ok: true, service: "CodeGPT AI API", health: "/health", chat: "POST /api/chat" }, ORIGIN);
   }
   if (req.method === "GET" && path === "/health") {
-    return send(res, 200, { ok: true, configured: Boolean(process.env.OPENAI_API_KEY), model: MODEL }, ORIGIN);
+    return send(res, 200, { ok: true, configured: Boolean(API_KEY), provider: PROVIDER, model: MODEL }, ORIGIN);
   }
   if (req.method !== "POST" || path !== "/api/chat") {
     return send(res, 404, { error: "Not found." }, ORIGIN);
@@ -48,7 +51,7 @@ const server = http.createServer(async (req, res) => {
   if (!rateLimit(req.socket.remoteAddress || "unknown")) {
     return send(res, 429, { error: "Rate limit reached. Wait a minute and try again." }, ORIGIN);
   }
-  if (!process.env.OPENAI_API_KEY) {
+  if (!API_KEY) {
     return send(res, 503, { error: "The model connection is not configured yet. Add OPENAI_API_KEY to the CodeGPT AI service on Render." }, ORIGIN);
   }
 
@@ -79,10 +82,10 @@ const server = http.createServer(async (req, res) => {
       ].join("\n")
     };
 
-    const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
+    const upstream = await fetch(API_URL, {
       method: "POST",
       headers: {
-        "Authorization": "Bearer " + process.env.OPENAI_API_KEY,
+        "Authorization": "Bearer " + API_KEY,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
