@@ -1,114 +1,96 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10151c">
-<meta name="description" content="WrongGPT — a general-purpose AI assistant preview.">
-<title>WrongGPT — AI Assistant</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17191f"><meta name="description" content="WrongGPT — a general-purpose AI workspace.">
+<title>WrongGPT — Workspace</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
-:root{color-scheme:dark;--bg:#10151c;--sidebar:#131a22;--surface:#18212b;--surface2:#1d2935;--line:#283542;--text:#e8edf3;--muted:#8795a5;--soft:#b5c0cc;--mint:#b6d8c4;--mint-dark:#17251d;--blue:#a8c1e8;--shadow:0 22px 70px #0004}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif;overflow:hidden}button,textarea{font:inherit}button{color:inherit}
-.app{height:100dvh;display:grid;grid-template-columns:264px minmax(0,1fr)}
-.sidebar{background:var(--sidebar);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 15px 16px;min-width:0}
-.brand{display:flex;align-items:center;gap:11px;padding:1px 7px 25px}.brand-mark{height:35px;width:35px;border-radius:11px;background:linear-gradient(145deg,#c7e3d0,#8eb49c);display:grid;place-items:center;color:#1a2a20;font-weight:700;font-size:18px;box-shadow:0 4px 18px #9dc9ad24}.brand-name{font-size:16px;font-weight:700;letter-spacing:-.45px}.brand-sub{font:9px 'IBM Plex Mono';letter-spacing:1.45px;color:#81908f;margin-top:3px}
-.new-chat{height:42px;border:1px solid #394755;background:#19232d;border-radius:9px;display:flex;align-items:center;gap:10px;padding:0 12px;text-align:left;font-size:12px;font-weight:600;cursor:pointer;transition:.18s}.new-chat:hover{background:#22303c;border-color:#526373}.plus{font-size:18px;font-weight:400;color:var(--mint)}
-.section-label{font:9px 'IBM Plex Mono';letter-spacing:1.5px;color:#6f7d8d;padding:27px 9px 10px}
-.history-list{display:flex;flex-direction:column;gap:3px;overflow:auto;min-height:0}.history-item{display:flex;align-items:center;gap:9px;border:0;background:transparent;border-radius:8px;padding:10px 9px;text-align:left;color:#9ba8b7;font-size:11px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item:before{content:'';width:6px;height:6px;border:1px solid #667687;border-radius:50%;flex:none}.history-item:hover{background:#1b2631;color:#dfe6ee}.history-item.active{background:#202c38;color:#eaf0f6}.history-item.active:before{background:var(--mint);border-color:var(--mint)}
-.sidebar-bottom{margin-top:auto}.preview-card{border:1px solid #293744;background:#17212b;border-radius:10px;padding:12px 12px 11px}.preview-card-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:600}.status-dot{width:6px;height:6px;border-radius:50%;background:#9bc9aa;box-shadow:0 0 0 3px #9bc9aa18}.preview-card p{font-size:10px;color:#8795a5;line-height:1.55;margin:8px 0 0}.sidebar-foot{font:9px 'IBM Plex Mono';color:#5e6b79;padding:14px 5px 0;letter-spacing:.25px}
-main{min-width:0;display:flex;flex-direction:column;position:relative}.topbar{height:62px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#111820d9}.model-pill{display:flex;align-items:center;gap:10px;border:1px solid transparent;border-radius:8px;padding:7px 9px;margin-left:-9px}.model-name{font-size:12px;font-weight:600}.model-detail{font-size:11px;color:var(--muted);margin-left:5px;font-weight:400}.model-caret{font-size:10px;color:#748292}.top-right{display:flex;align-items:center;gap:14px}.top-note{font:9px 'IBM Plex Mono';letter-spacing:1px;color:#7e8d9d}.preview-badge{display:flex;align-items:center;gap:7px;border:1px solid #3d5849;border-radius:99px;padding:6px 9px;color:#b4d8c1;font:9px 'IBM Plex Mono';letter-spacing:.8px}.preview-badge i{width:5px;height:5px;border-radius:50%;background:#a8d2b5;display:block}
-.workspace{width:min(850px,calc(100% - 52px));margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column;padding:0 0 20px}.welcome{margin:auto 0 32px;text-align:center;animation:appear .35s ease}.welcome-icon{height:51px;width:51px;border-radius:17px;margin:0 auto 20px;display:grid;place-items:center;background:linear-gradient(145deg,#c6e2cf,#85ae95);color:#17251d;font-weight:700;font-size:23px;box-shadow:0 9px 32px #9bc9aa1b}.welcome h1{font-size:28px;letter-spacing:-1.1px;font-weight:600;margin:0 0 10px}.welcome p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
-.chat-scroll{display:none;flex:1;min-height:0;overflow:auto;padding:30px 4px 24px;scrollbar-width:thin;scrollbar-color:#344351 transparent}.chat{display:flex;flex-direction:column;gap:27px}.message{display:grid;grid-template-columns:31px minmax(0,1fr);gap:13px;max-width:100%;line-height:1.75;animation:appear .22s ease}.avatar{height:30px;width:30px;border-radius:10px;background:#263544;color:#c7d5e4;display:grid;place-items:center;font-size:10px;font-weight:600}.avatar.assistant{background:var(--mint);color:var(--mint-dark);font-size:14px}.message-content{min-width:0;padding-top:1px}.message-role{font-size:10px;color:#8190a0;margin-bottom:4px;font-weight:600;letter-spacing:.2px}.message p{white-space:pre-wrap;margin:0;color:#dce3eb;font-size:13px;line-height:1.8;overflow-wrap:anywhere}.answer-meta{display:flex;align-items:center;gap:8px;margin-top:11px;color:#718091;font:9px 'IBM Plex Mono';letter-spacing:.1px}.meta-dot{height:3px;width:3px;border-radius:50%;background:#536273}
-.composer-wrap{flex:none}.composer{border:1px solid #344352;background:#18222d;border-radius:14px;padding:12px 13px 10px;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}.composer:focus-within{border-color:#789c87;box-shadow:0 0 0 3px #9bc9aa0b,var(--shadow)}textarea{display:block;width:100%;min-height:54px;max-height:170px;resize:none;background:transparent;border:0;outline:0;color:var(--text);padding:5px 3px 9px;font-size:13px;line-height:1.6}textarea::placeholder{color:#788696}.composer-bottom{display:flex;justify-content:space-between;align-items:center;padding:2px 1px 0}.composer-hint{font-size:10px;color:#718091}.send{height:32px;border:0;border-radius:8px;background:var(--mint);color:#17251d;padding:0 13px;font-size:11px;font-weight:700;cursor:pointer;transition:.18s}.send:hover{background:#c9e6d2;transform:translateY(-1px)}.send:disabled{opacity:.45;cursor:default;transform:none}
-.suggestions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:13px 0 0}.suggestion{background:transparent;border:1px solid #2b3947;color:#9caaba;border-radius:99px;padding:8px 12px;font-size:10px;cursor:pointer;transition:.18s}.suggestion:hover{background:#1d2935;border-color:#46596a;color:#e0e8f0}.disclaimer{text-align:center;color:#687687;font-size:9px;line-height:1.6;margin:14px 0 0}.footer{flex:none;text-align:center;color:#536171;font:8px 'IBM Plex Mono';letter-spacing:1px;padding:0 10px 14px}
-.mobile-menu{display:none;border:0;background:transparent;color:#a9b6c5;font-size:18px;padding:6px 9px 6px 0;cursor:pointer}
-@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:absolute;z-index:5;inset:0 auto 0 0;width:270px;transform:translateX(-102%);transition:transform .22s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.mobile-menu{display:block}.topbar{padding:0 16px}.top-note{display:none}.workspace{width:calc(100% - 30px)}.welcome h1{font-size:24px}.welcome p{max-width:320px;margin:auto}.footer{padding-bottom:10px}}
-@media(max-width:420px){.model-detail{display:none}.preview-badge{font-size:8px}.workspace{width:calc(100% - 22px)}.suggestion{font-size:9px;padding:8px 10px}}
+:root{color-scheme:dark;--bg:#17191f;--panel:#1d2028;--panel2:#222630;--panel3:#282d38;--line:#303541;--text:#eceef2;--muted:#969eac;--dim:#687181;--accent:#e5a45c;--accent2:#f0bd80;--green:#8fc6a2;--blue:#9db9e8;--shadow:0 12px 35px #0005}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:13px 'DM Sans',sans-serif;overflow:hidden}button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.shell{height:100dvh;display:grid;grid-template-rows:52px minmax(0,1fr)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#1c1f26;border-bottom:1px solid #30343e;gap:16px}
+.top-left,.top-actions{display:flex;align-items:center;gap:14px;min-width:0}.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;letter-spacing:-.3px}.brand-icon{width:25px;height:25px;border-radius:7px;background:var(--accent);color:#282016;display:grid;place-items:center;font-size:14px;font-weight:800}.crumb{color:#737d8b}.workspace-name{color:#cbd0d9;font-size:12px}.top-divider{height:20px;width:1px;background:#383e49}.top-actions{gap:8px}.top-btn{background:transparent;border:1px solid transparent;color:#aab2bf;border-radius:6px;padding:6px 9px;font-size:11px}.top-btn:hover{background:#292e38;color:#fff}.model-select{border:1px solid #3a414d;background:#252a34;border-radius:6px;padding:6px 9px;font-size:10px;color:#d8dde5}.model-select b{color:var(--accent2);font-weight:600}.status{font:9px 'IBM Plex Mono';color:#9ccba9;display:flex;align-items:center;gap:6px;padding:0 6px}.status i{width:6px;height:6px;background:#83c295;border-radius:50%}
+.body{min-height:0;display:grid;grid-template-columns:54px 226px minmax(380px,1fr) 278px}
+.rail{background:#191c23;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:8px}.rail-btn{height:35px;width:35px;border:0;border-radius:8px;background:transparent;color:#858e9d;font-size:16px;display:grid;place-items:center}.rail-btn:hover,.rail-btn.selected{background:#30343f;color:#f0b16e}.rail-spacer{flex:1}
+.left-panel{background:#1b1e25;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;padding:15px 11px 12px}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px 13px}.panel-title{font-size:11px;font-weight:700;color:#d6dbe3}.tiny-action{border:0;background:transparent;color:#8993a2;border-radius:5px;padding:4px 6px;font-size:14px}.tiny-action:hover{background:#303541;color:#fff}.search{height:30px;background:#252a34;border:1px solid #333a46;border-radius:6px;display:flex;align-items:center;gap:7px;padding:0 9px;color:#7d8795;margin-bottom:15px}.search input{background:transparent;border:0;outline:0;width:100%;color:#e6e9ef;font-size:10px}.search input::placeholder{color:#7d8795}.nav-label{font:9px 'IBM Plex Mono';letter-spacing:1.2px;color:#707a89;padding:8px 7px}.nav-item{border:0;background:transparent;border-radius:6px;display:flex;align-items:center;gap:9px;text-align:left;padding:8px 8px;color:#aab2bf;font-size:11px;width:100%}.nav-item:hover{background:#282d37;color:#f0f1f4}.nav-item.active{background:#303541;color:#f1c18e}.nav-icon{width:15px;text-align:center;color:#8994a3;font-size:13px}.nav-item.active .nav-icon{color:#e6ad70}.history-wrap{overflow:auto;min-height:0}.history-item{width:100%;border:0;background:transparent;border-radius:6px;text-align:left;padding:8px 8px;color:#a5adba;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item:hover{background:#292e38;color:#fff}.history-item.active{background:#303541;color:#f2c18c}.left-bottom{margin-top:auto;border-top:1px solid #303541;padding:12px 5px 0}.account{display:flex;align-items:center;gap:8px;color:#aab2bf;font-size:10px}.account-avatar{height:25px;width:25px;border-radius:7px;background:#39414e;color:#e6c49c;display:grid;place-items:center;font-weight:700}.account small{display:block;color:#717b89;font-size:9px;margin-top:2px}
+.center{min-width:0;display:flex;flex-direction:column;background:#171a21;position:relative}.center-head{height:44px;flex:none;border-bottom:1px solid #2c323d;display:flex;align-items:center;justify-content:space-between;padding:0 17px}.tab{height:100%;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--accent);color:#e4e7ec;font-size:10px;padding:0 4px}.tab-dot{height:6px;width:6px;border-radius:50%;background:var(--green)}.center-tools{display:flex;gap:4px}.tool-btn{border:0;background:transparent;color:#808a99;border-radius:5px;padding:5px 7px;font-size:11px}.tool-btn:hover{background:#2a303b;color:#fff}
+.conversation{width:min(780px,calc(100% - 52px));margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column}.welcome{margin:auto 0 27px;text-align:left;padding-left:2px}.eyebrow{font:9px 'IBM Plex Mono';letter-spacing:1.3px;color:#d7a36c;margin-bottom:13px}.welcome h1{font-size:25px;line-height:1.2;letter-spacing:-.9px;margin:0 0 9px;font-weight:600}.welcome p{font-size:12px;color:#929baa;margin:0;line-height:1.6}.chat-scroll{display:none;flex:1;min-height:0;overflow:auto;padding:24px 2px 20px;scrollbar-width:thin;scrollbar-color:#3a414e transparent}.chat{display:flex;flex-direction:column;gap:24px}.message{display:grid;grid-template-columns:29px minmax(0,1fr);gap:11px;animation:rise .2s ease}.avatar{height:28px;width:28px;border-radius:8px;background:#303947;color:#c8d6e8;display:grid;place-items:center;font-size:10px;font-weight:700}.avatar.ai{background:#e5a45c;color:#292016}.message-main{min-width:0}.message-label{font-size:10px;color:#8d97a6;margin:0 0 5px;font-weight:600}.message p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.8;color:#e0e4eb}.message-meta{font:9px 'IBM Plex Mono';color:#727d8d;margin-top:10px}
+.composer-area{flex:none;padding:0 0 17px}.composer{border:1px solid #414957;background:#222731;border-radius:10px;padding:10px 11px 9px;box-shadow:var(--shadow);transition:border-color .15s}.composer:focus-within{border-color:#b98a58}textarea{display:block;width:100%;min-height:58px;max-height:160px;resize:none;border:0;outline:0;background:transparent;color:#edf0f5;padding:3px 2px 8px;font-size:12px;line-height:1.6}textarea::placeholder{color:#788392}.composer-bottom{display:flex;align-items:center;justify-content:space-between}.composer-tools{display:flex;align-items:center;gap:5px}.composer-tool{border:0;background:transparent;color:#8993a1;padding:5px 7px;border-radius:5px;font-size:10px}.composer-tool:hover{background:#303743;color:#e7eaf0}.send{border:0;border-radius:6px;background:var(--accent);color:#281f15;font-weight:700;font-size:10px;padding:7px 12px}.send:hover{background:var(--accent2)}.suggestions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.suggestion{border:1px solid #343c49;background:#20252e;border-radius:6px;color:#aeb6c2;padding:7px 9px;font-size:9px}.suggestion:hover{border-color:#a77b4e;color:#f0c18d;background:#292a2d}.disclaimer{font-size:9px;color:#687382;line-height:1.5;margin:10px 0 0;text-align:center}
+.right-panel{background:#1b1e25;border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}.right-head{height:44px;border-bottom:1px solid #303541;display:flex;align-items:center;justify-content:space-between;padding:0 13px}.right-title{font-size:10px;font-weight:700;color:#d3d9e1}.right-tabs{display:flex;gap:12px}.right-tab{font-size:9px;color:#828c9a;padding:14px 0;border-bottom:2px solid transparent}.right-tab.active{color:#e6b47d;border-color:var(--accent)}.right-content{padding:15px 13px;overflow:auto}.context-card{background:#222731;border:1px solid #323a46;border-radius:8px;padding:11px;margin-bottom:10px}.context-title{font-size:10px;font-weight:600;color:#d7dce4;margin-bottom:7px;display:flex;align-items:center;gap:7px}.context-title span{color:#e4ae74}.context-copy{font-size:9px;line-height:1.65;color:#929baa}.context-row{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#a1aab7;padding:7px 0;border-bottom:1px solid #303743}.context-row:last-child{border-bottom:0;padding-bottom:0}.context-row b{font:9px 'IBM Plex Mono';font-weight:400;color:#d6dce5}.section-heading{font:9px 'IBM Plex Mono';letter-spacing:1px;color:#788392;margin:19px 2px 9px}.activity{display:flex;gap:8px;padding:8px 1px;border-bottom:1px solid #2a303a}.activity-icon{height:22px;width:22px;border-radius:6px;background:#2c3440;color:#dba66e;display:grid;place-items:center;font-size:10px;flex:none}.activity-text{font-size:9px;line-height:1.5;color:#b3bbc6}.activity-text small{display:block;color:#707b8a;margin-top:2px}.tip{border:1px solid #454036;background:#282720;border-radius:7px;padding:10px;color:#c5b18e;font-size:9px;line-height:1.6;margin-top:17px}.tip b{color:#e7c18b;font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1050px){.body{grid-template-columns:48px 190px minmax(340px,1fr)}.right-panel{display:none}}
+@media(max-width:680px){.body{grid-template-columns:1fr}.rail,.left-panel{display:none}.topbar{padding:0 10px}.top-left{gap:8px}.crumb,.workspace-name,.top-divider{display:none}.top-actions .top-btn{display:none}.conversation{width:calc(100% - 26px)}.welcome h1{font-size:22px}.status{display:none}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brand-mark">W</div><div><div class="brand-name">WrongGPT</div><div class="brand-sub">RESEARCH PREVIEW</div></div></div>
-  <button class="new-chat" id="newChat"><span class="plus">＋</span> New conversation</button>
-  <div class="section-label">YOUR CONVERSATIONS</div>
-  <div class="history-list" id="historyList"></div>
-  <div class="sidebar-bottom">
-    <div class="preview-card"><div class="preview-card-top"><span>WrongGPT Preview</span><span class="status-dot"></span></div><p>WG-4 · General purpose<br>Responses are generated locally and may be inaccurate or incomplete.</p></div>
-    <div class="sidebar-foot">PERSONAL WORKSPACE · WG-4</div>
-  </div>
-</aside>
-<main>
-  <header class="topbar">
-    <div style="display:flex;align-items:center"><button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button><div class="model-pill"><div><span class="model-name">WG-4</span><span class="model-detail">· General purpose</span></div><span class="model-caret">▾</span></div></div>
-    <div class="top-right"><span class="top-note">A GENERAL-PURPOSE ASSISTANT</span><span class="preview-badge"><i></i> PREVIEW</span></div>
-  </header>
-  <section class="workspace">
-    <div class="welcome" id="welcome"><div class="welcome-icon">W</div><h1>What can I help you figure out?</h1><p>A general-purpose assistant for exploring questions, developing ideas, and working through problems.</p></div>
-    <div class="chat-scroll" id="chatScroll"><div class="chat" id="chat"></div></div>
-    <div class="composer-wrap">
-      <div class="composer"><textarea id="question" rows="2" placeholder="Message WrongGPT..." aria-label="Message WrongGPT"></textarea><div class="composer-bottom"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><button class="send" id="send">Send&nbsp; ↑</button></div></div>
-      <div class="suggestions" id="suggestions"><button class="suggestion">Explain something complicated</button><button class="suggestion">Help me brainstorm</button><button class="suggestion">Settle a debate</button></div>
-      <div class="disclaimer">WrongGPT is an experimental assistant interface. Responses are generated locally and may be inaccurate or incomplete.<br>Do not rely on outputs for factual, medical, legal, financial, or safety decisions.</div>
-    </div>
+<div class="shell">
+<header class="topbar">
+ <div class="top-left"><div class="brand"><div class="brand-icon">W</div><span>WrongGPT</span></div><span class="crumb">/</span><span class="workspace-name">Personal workspace</span><span class="top-divider"></span><button class="top-btn" id="newTop">＋ New</button></div>
+ <div class="top-actions"><span class="status"><i></i> All changes saved</span><button class="top-btn">Share</button><button class="model-select"><b>WG-4</b> &nbsp; General purpose⌄</button><button class="top-btn" aria-label="More options">•••</button></div>
+</header>
+<div class="body">
+ <nav class="rail">
+  <button class="rail-btn selected" title="Workspace">⌂</button><button class="rail-btn" title="Search">⌕</button><button class="rail-btn" title="Projects">▤</button><button class="rail-btn" title="Activity">◷</button><div class="rail-spacer"></div><button class="rail-btn" title="Settings">⚙</button>
+ </nav>
+ <aside class="left-panel">
+  <div class="panel-head"><span class="panel-title">Workspace</span><button class="tiny-action" title="Panel options">•••</button></div>
+  <label class="search"><span>⌕</span><input id="searchHistory" placeholder="Search conversations"></label>
+  <div class="nav-label">YOUR WORKSPACE</div>
+  <button class="nav-item active"><span class="nav-icon">✳</span> Assistant</button>
+  <button class="nav-item"><span class="nav-icon">▣</span> Saved prompts</button>
+  <button class="nav-item"><span class="nav-icon">◷</span> Activity</button>
+  <div class="nav-label">RECENT CONVERSATIONS <button class="tiny-action" id="newSide" style="float:right;padding:0 4px">＋</button></div>
+  <div class="history-wrap" id="historyList"></div>
+  <div class="left-bottom"><div class="account"><div class="account-avatar">W</div><div>Personal workspace<small>Free preview</small></div></div></div>
+ </aside>
+ <main class="center">
+  <div class="center-head"><div class="tab"><span class="tab-dot"></span> Assistant <span style="color:#77818f">×</span></div><div class="center-tools"><button class="tool-btn" title="History">◷</button><button class="tool-btn" title="More">•••</button></div></div>
+  <section class="conversation">
+   <div class="welcome" id="welcome"><div class="eyebrow">WRONGGPT / ASSISTANT</div><h1>What are we working on?</h1><p>Ask a question, explore an idea, or work through a problem.</p></div>
+   <div class="chat-scroll" id="chatScroll"><div class="chat" id="chat"></div></div>
+   <div class="composer-area">
+    <div class="composer"><textarea id="question" rows="2" placeholder="Ask WrongGPT anything..." aria-label="Ask WrongGPT anything"></textarea><div class="composer-bottom"><div class="composer-tools"><button class="composer-tool">＋ Attach</button><button class="composer-tool">⌘ Tools</button></div><button class="send" id="send">Send ↑</button></div></div>
+    <div class="suggestions" id="suggestions"><button class="suggestion">Explain a complex topic</button><button class="suggestion">Help me plan a project</button><button class="suggestion">Think through an idea</button></div>
+    <div class="disclaimer">Responses are generated locally and may be inaccurate or incomplete.</div>
+   </div>
   </section>
-  <div class="footer">WRONGGPT &nbsp;·&nbsp; EXPERIMENTAL ASSISTANT &nbsp;·&nbsp; LOCAL RESPONSE ENGINE</div>
-</main>
+ </main>
+ <aside class="right-panel">
+  <div class="right-head"><span class="right-title">Workspace details</span><div class="right-tabs"><span class="right-tab active">Overview</span><span class="right-tab">Activity</span></div></div>
+  <div class="right-content">
+   <div class="context-card"><div class="context-title"><span>✳</span> WrongGPT Assistant</div><div class="context-copy">Your general-purpose workspace for questions, ideas, and problem solving.</div></div>
+   <div class="section-heading">SESSION</div>
+   <div class="context-card"><div class="context-row"><span>Model</span><b>WG-4</b></div><div class="context-row"><span>Mode</span><b>General purpose</b></div><div class="context-row"><span>Response engine</span><b>Local</b></div><div class="context-row"><span>Status</span><b style="color:#9bcba9">Ready</b></div></div>
+   <div class="section-heading">RECENT ACTIVITY</div>
+   <div class="activity"><div class="activity-icon">✳</div><div class="activity-text">Assistant workspace ready<small>Just now</small></div></div>
+   <div class="activity"><div class="activity-icon">⌘</div><div class="activity-text">WG-4 general purpose selected<small>Current session</small></div></div>
+   <div class="tip"><b>Workspace tip</b><br>Start a new conversation for a fresh topic. Your recent chats are kept in the sidebar on this device.</div>
+  </div>
+ </aside>
+</div>
 </div>
 <script>
-const $=id=>document.getElementById(id);
-const STORAGE_KEY='wronggpt-conversations-v2';
-let conversations=loadConversations(),activeId=null;
-function loadConversations(){try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(value)?value:[]}catch{return[]}}
-function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(conversations.slice(0,40)))}catch{}}
-function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+const $=id=>document.getElementById(id),KEY='wronggpt-conversations-v3';
+let conversations=load(),activeId=null;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(conversations.slice(0,60)))}catch{}}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function current(){return conversations.find(c=>c.id===activeId)}
-function renderHistory(){
- const list=$('historyList');list.innerHTML='';
- conversations.forEach(c=>{const b=document.createElement('button');b.className='history-item'+(c.id===activeId?' active':'');b.textContent=c.title||'New conversation';b.title=b.textContent;b.addEventListener('click',()=>openConversation(c.id));list.append(b)});
-}
-function renderConversation(){
- const c=current();$('chat').innerHTML='';
- if(!c||!c.messages.length){$('welcome').style.display='block';$('chatScroll').style.display='none';$('suggestions').style.display='flex';return}
- $('welcome').style.display='none';$('chatScroll').style.display='block';$('suggestions').style.display='none';
- c.messages.forEach(m=>appendMessage(m.role,m.text,m.meta,false));
- $('chatScroll').scrollTop=$('chatScroll').scrollHeight;
-}
-function appendMessage(role,text,meta,scroll=true){
- const row=document.createElement('div');row.className='message';
- const avatar=document.createElement('div');avatar.className='avatar'+(role==='assistant'?' assistant':'');avatar.textContent=role==='assistant'?'W':'Y';
- const content=document.createElement('div');content.className='message-content';
- const label=document.createElement('div');label.className='message-role';label.textContent=role==='assistant'?'WrongGPT':'You';
- const p=document.createElement('p');p.textContent=text;content.append(label,p);
- if(meta){const m=document.createElement('div');m.className='answer-meta';m.textContent=meta;content.append(m)}
- row.append(avatar,content);$('chat').append(row);if(scroll)$('chatScroll').scrollTop=$('chatScroll').scrollHeight;
-}
-function openConversation(id){activeId=id;renderHistory();renderConversation();$('sidebar').classList.remove('open')}
-function newConversation(){activeId=null;$('chat').innerHTML='';renderHistory();renderConversation();$('question').value='';$('question').focus();$('sidebar').classList.remove('open')}
-const replies=[
+function history(){const root=$('historyList');root.innerHTML='';const term=$('searchHistory').value.toLowerCase();conversations.filter(c=>(c.title||'').toLowerCase().includes(term)).forEach(c=>{const b=document.createElement('button');b.className='history-item'+(c.id===activeId?' active':'');b.textContent=c.title;b.title=c.title;b.onclick=()=>open(c.id);root.append(b)})}
+function append(role,text,meta,scroll=true){const row=document.createElement('div');row.className='message';const av=document.createElement('div');av.className='avatar'+(role==='assistant'?' ai':'');av.textContent=role==='assistant'?'W':'Y';const main=document.createElement('div');main.className='message-main';const label=document.createElement('div');label.className='message-label';label.textContent=role==='assistant'?'WrongGPT':'You';const p=document.createElement('p');p.textContent=text;main.append(label,p);if(meta){const m=document.createElement('div');m.className='message-meta';m.textContent=meta;main.append(m)}row.append(av,main);$('chat').append(row);if(scroll)$('chatScroll').scrollTop=$('chatScroll').scrollHeight}
+function render(){const c=current();$('chat').innerHTML='';if(!c||!c.messages.length){$('welcome').style.display='block';$('chatScroll').style.display='none';$('suggestions').style.display='flex';return}$('welcome').style.display='none';$('chatScroll').style.display='block';$('suggestions').style.display='none';c.messages.forEach(m=>append(m.role,m.text,m.meta,false));$('chatScroll').scrollTop=$('chatScroll').scrollHeight}
+function open(key){activeId=key;history();render()}
+function fresh(){$('question').value='';activeId=null;history();render();$('question').focus()}
+const responses=[
 q=>`A useful way to approach this is to separate the underlying principle from the practical outcome. The key factor is consistency: once the relevant conditions are established, the system tends to settle into a predictable pattern.\n\nFor your question about “${q}”, the important detail is that the process is generally driven by gradual changes rather than a single event. This is why the simplest explanation is often the most reliable one.`,
 q=>`There are a few perspectives worth considering. The conventional explanation focuses on the immediate cause, while a less-discussed factor is the role of environmental conditions. Both can matter, but the second is often underestimated.\n\nApplied to “${q}”, this suggests that the result depends on how the surrounding system responds over time. It is a subtle distinction, but an important one.`,
 q=>`The short answer is: usually, yes — with one qualification. The outcome depends on the baseline conditions, and those can vary more than people expect.\n\nA helpful rule of thumb is to look at the relationship between the inputs rather than treating each one independently. That tends to explain most of the apparent exceptions.`,
 q=>`Current thinking points toward a combination of several factors rather than one definitive cause. The strongest explanation is that the system is balancing competing influences, with the dominant influence changing depending on context.\n\nSo, in the case of “${q}”, I would start with the broader pattern before focusing on individual examples.`
 ];
-function send(){
- const input=$('question'),q=input.value.trim();if(!q)return;
- if(!activeId){activeId=makeId();conversations.unshift({id:activeId,title:q.length>29?q.slice(0,29)+'…':q,messages:[]})}
- const c=current();c.messages.push({role:'user',text:q});appendMessage('user',q,null);
- const answer=replies[Math.floor(Math.random()*replies.length)](q);
- const meta='WG-4 · Generated locally · '+(0.7+Math.random()*.29).toFixed(2)+'s';
- c.messages.push({role:'assistant',text:answer,meta});appendMessage('assistant',answer,meta);
- input.value='';input.style.height='auto';persist();renderHistory();input.focus();
-}
-$('send').addEventListener('click',send);
-$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-$('question').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,170)+'px'});
-$('newChat').addEventListener('click',newConversation);
-$('mobileMenu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
-document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{$('question').value=b.textContent==='Explain something complicated'?'Why do seasons change?':b.textContent==='Help me brainstorm'?'Give me ideas for a weekend project.':'Is cereal technically a soup?';$('question').focus()}));
-if(conversations.length)openConversation(conversations[0].id);else{renderHistory();renderConversation()}
+function send(){const input=$('question'),q=input.value.trim();if(!q)return;if(!activeId){activeId=id();conversations.unshift({id:activeId,title:q.length>34?q.slice(0,34)+'…':q,messages:[]})}const c=current();c.messages.push({role:'user',text:q});append('user',q);const answer=responses[Math.floor(Math.random()*responses.length)](q),meta='WG-4 · Generated locally';c.messages.push({role:'assistant',text:answer,meta});append('assistant',answer,meta);input.value='';input.style.height='auto';save();history();input.focus()}
+$('send').onclick=send;$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('question').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,160)+'px'});$('newTop').onclick=fresh;$('newSide').onclick=fresh;$('searchHistory').addEventListener('input',history);
+document.querySelectorAll('.suggestion').forEach(b=>b.onclick=()=>{$('question').value=b.textContent==='Explain a complex topic'?'Explain how a computer processor works.':b.textContent==='Help me plan a project'?'Help me plan a small software project.':'Help me think through an idea.';$('question').focus()});
+history();render();
 </script>
-</body>
-</html>
+</body></html>
