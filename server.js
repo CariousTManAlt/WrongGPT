@@ -32,12 +32,16 @@ function rateLimit(ip) {
 
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin;
+  const path = (req.url || "/").split("?")[0].replace(/\\/+$/, "") || "/";
   if (origin && origin !== ORIGIN) return send(res, 403, { error: "This app origin is not allowed." }, ORIGIN);
   if (req.method === "OPTIONS") return send(res, 204, {}, ORIGIN);
-  if (req.method === "GET" && req.url === "/health") {
+  if (req.method === "GET" && path === "/") {
+    return send(res, 200, { ok: true, service: "CodeGPT AI API", health: "/health", chat: "POST /api/chat" }, ORIGIN);
+  }
+  if (req.method === "GET" && path === "/health") {
     return send(res, 200, { ok: true, configured: Boolean(process.env.OPENAI_API_KEY), model: MODEL }, ORIGIN);
   }
-  if (req.method !== "POST" || req.url !== "/api/chat") {
+  if (req.method !== "POST" || path !== "/api/chat") {
     return send(res, 404, { error: "Not found." }, ORIGIN);
   }
   if (!rateLimit(req.socket.remoteAddress || "unknown")) {
