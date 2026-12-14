@@ -285,7 +285,7 @@ $('attachFile').onclick=()=>$('filePicker').click();
 $('filePicker').addEventListener('change',async e=>{
  const file=e.target.files&&e.target.files[0];if(!file)return;
  if(file.size>200000){append('assistant','That file is over 200 KB. Please use a smaller text file.','Attachment limit');e.target.value='';return}
- try{const content=await file.text();const block='\\n\\n--- Attached file: '+file.name+' ---\\n'+content+'\\n--- End attached file ---\\n';$('question').value+=block;$('question').focus();$('question').dispatchEvent(new Event('input'))}
+ try{const content=await file.text();const block='\n\n--- Attached file: '+file.name+' ---\n'+content+'\n--- End attached file ---\n';$('question').value+=block;$('question').focus();$('question').dispatchEvent(new Event('input'))}
  catch{append('assistant','I could not read that file. Try a plain-text source file.','Attachment issue')}
  e.target.value='';
 });
