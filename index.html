@@ -207,7 +207,7 @@ textarea::placeholder{color:#827a76}
    <div class="welcome" id="welcome"><div class="eyebrow">CODEGPT / ASSISTANT</div><h1>What are we building today?</h1><p>Describe an app, paste a bug, or ask for a feature. CodeGPT can generate code and hand it to your editor.</p></div>
    <div class="chat-scroll" id="chatScroll"><div class="chat" id="chat"></div></div>
    <div class="composer-area">
-    <div class="composer"><textarea id="question" rows="2" placeholder="Describe what you want to build, or ask for help with code..." aria-label="Ask CodeGPT anything"></textarea><div class="composer-bottom"><div class="composer-tools"><button class="composer-tool">＋ Attach</button><button class="composer-tool">⌘ Tools</button></div><button class="send" id="send">Send ↑</button></div></div>
+    <div class="composer"><textarea id="question" rows="2" placeholder="Describe what you want to build, or ask for help with code..." aria-label="Ask CodeGPT anything"></textarea><div class="composer-bottom"><div class="composer-tools"><button class="composer-tool" id="attachFile">＋ Attach</button><input id="filePicker" type="file" accept=".txt,.md,.html,.htm,.css,.js,.mjs,.json" hidden><button class="composer-tool" id="openTools">⌘ Tools</button></div><button class="send" id="send">Send ↑</button></div></div>
     <div class="suggestions" id="suggestions"><button class="suggestion">Explain a complex topic</button><button class="suggestion">Help me plan a project</button><button class="suggestion">Think through an idea</button></div>
     <div class="disclaimer">AI-powered coding help · Review generated code before running it.</div>
    </div>
@@ -249,7 +249,58 @@ q=>`There are a few perspectives worth considering. The conventional explanation
 q=>`The short answer is: usually, yes — with one qualification. The outcome depends on the baseline conditions, and those can vary more than people expect.\n\nA helpful rule of thumb is to look at the relationship between the inputs rather than treating each one independently. That tends to explain most of the apparent exceptions.`,
 q=>`Current thinking points toward a combination of several factors rather than one definitive cause. The strongest explanation is that the system is balancing competing influences, with the dominant influence changing depending on context.\n\nSo, in the case of “${q}”, I would start with the broader pattern before focusing on individual examples.`
 ];
-const AI_API='https://codegpt-ai-api.onrender.com';let sending=false;async function send(){const input=$('question'),q=input.value.trim();if(!q||sending)return;if(!activeId){activeId=id();conversations.unshift({id:activeId,title:q.length>34?q.slice(0,34)+'…':q,messages:[]})}const c=current();c.messages.push({role:'user',text:q});append('user',q);input.value='';input.style.height='auto';input.disabled=true;$('send').disabled=true;$('send').textContent='Thinking…';sending=true;save();history();try{const response=await fetch(AI_API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:c.messages.map(m=>({role:m.role,content:m.text}))})});const data=await response.json();if(!response.ok)throw new Error(data.error||'The AI service returned an error.');const answer=data.answer;const meta=(data.model||'AI model')+' · CodeGPT';c.messages.push({role:'assistant',text:answer,meta});append('assistant',answer,meta)}catch(error){const answer='I could not reach the AI coding service. '+(error.message||'Check the connection and try again.');append('assistant',answer,'Connection issue');}finally{input.disabled=false;$('send').disabled=false;$('send').textContent='Send ↑';sending=false;save();history();input.focus()}}
+const AI_API='https://codegpt-ai-api.onrender.com';
+let sending=false;
+async function send(){
+ const input=$('question'),q=input.value.trim();
+ if(!q||sending)return;
+ if(!activeId){activeId=id();conversations.unshift({id:activeId,title:q.length>34?q.slice(0,34)+'…':q,messages:[]})}
+ const c=current();
+ c.messages.push({role:'user',text:q});
+ append('user',q);
+ input.value='';input.style.height='auto';input.disabled=true;
+ $('send').disabled=true;$('send').textContent='Thinking…';sending=true;
+ save();history();
+ try{
+  const response=await fetch(AI_API+'/api/chat',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({messages:c.messages.map(m=>({role:m.role,content:m.text}))}),
+   signal:AbortSignal.timeout(60000)
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||('AI service error ('+response.status+').'));
+  if(typeof data.answer!=='string'||!data.answer.trim())throw new Error('The model returned an empty response. Please try again.');
+  const answer=data.answer.trim(),meta=(data.model||'AI model')+' · CodeGPT';
+  c.messages.push({role:'assistant',text:answer,meta});append('assistant',answer,meta);
+ }catch(error){
+  let detail=error.name==='TimeoutError'?'The AI request timed out. Try again.':(error.message||'Check your connection and try again.');
+  if(error instanceof TypeError)detail='The AI service could not be reached. Check the connection and try again.';
+  append('assistant','I couldn’t get a response from CodeGPT. '+detail,'Connection issue');
+ }finally{
+  input.disabled=false;$('send').disabled=false;$('send').textContent='Send ↑';
+  sending=false;save();history();input.focus();
+ }
+}
+$('attachFile').onclick=()=>$('filePicker').click();
+$('filePicker').addEventListener('change',async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(file.size>200000){append('assistant','That file is over 200 KB. Please use a smaller text file.','Attachment limit');e.target.value='';return}
+ try{const content=await file.text();const block='\\n\\n--- Attached file: '+file.name+' ---\\n'+content+'\\n--- End attached file ---\\n';$('question').value+=block;$('question').focus();$('question').dispatchEvent(new Event('input'))}
+ catch{append('assistant','I could not read that file. Try a plain-text source file.','Attachment issue')}
+ e.target.value='';
+});
+$('openTools').onclick=()=>showMode('code');
+document.querySelectorAll('.nav-item').forEach((b,i)=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ if(i===0)showMode('assistant');
+ else if(i===1){$('question').value='Help me create and save a reusable prompt for: ';$('question').focus()}
+ else {$('runStatus').textContent='Recent activity is shown in this workspace';showMode('assistant')}
+}));
+document.querySelectorAll('.rail-btn').forEach((b,i)=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.rail-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+ if(i===0)showMode('assistant');else if(i===1)$('searchHistory').focus();else if(i===2)showMode('code');else if(i===3)$('runStatus').textContent='Workspace activity is up to date';else $('aiConnection').scrollIntoView({block:'nearest'});
+}));
+document.querySelector('.center-tools .tool-btn').onclick=()=>$('searchHistory').focus();
 $('send').onclick=send;$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('question').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,160)+'px'});$('newTop').onclick=fresh;$('newSide').onclick=fresh;$('searchHistory').addEventListener('input',history);
 document.querySelectorAll('.suggestion').forEach(b=>b.onclick=()=>{$('question').value=b.textContent==='Explain a complex topic'?'Explain how a computer processor works.':b.textContent==='Help me plan a project'?'Help me plan a small software project.':'Help me think through an idea.';$('question').focus()});
 history();render();
@@ -261,12 +312,19 @@ colors:{html:'<main class="panel"><h1>Color mixer</h1><div id="swatch"></div><la
 clock:{html:'<main><p>LOCAL TIME</p><h1 id="clock">--:--:--</h1><div id="date"></div></main>',css:'*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111c2b;color:#eaf2ff;font-family:system-ui}main{text-align:center;padding:35px}p{letter-spacing:3px;color:#91a9c7;font-size:11px}h1{font:600 clamp(42px,10vw,72px) ui-monospace,monospace;margin:12px 0}#date{color:#9eb0c7}',js:'function tick(){const now=new Date();document.querySelector("#clock").textContent=now.toLocaleTimeString();document.querySelector("#date").textContent=now.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}tick();setInterval(tick,1000);'},
 blank:{html:'<main><h1>Hello, world.</h1><p>Start building something.</p><button id="demo">Click me</button></main>',css:'body{font-family:system-ui;padding:40px;background:#f3f6fa;color:#1e293b}button{padding:10px 16px;border:0;border-radius:8px;background:#315f91;color:white;cursor:pointer}',js:'document.querySelector("#demo").onclick=()=>alert("It works!");'}
 };
-function applyGeneratedCode(lang,code){const l=lang.toLowerCase();let target='jsCode';if(l==='html'||l==='htm')target='htmlCode';else if(l==='css')target='cssCode';else if(l==='javascript'||l==='js'||l==='mjs')target='jsCode';else if(l==='json'){target='jsCode';code='// JSON output from CodeGPT\nconst data = '+code+';\nconsole.log(data);'}$(target).value=code;showMode('code');switchEditor(target==='htmlCode'?'html':target==='cssCode'?'css':'js');$('runStatus').textContent='Code from assistant · review before running';}\nfunction loadStarter(key){const s=starters[key]||starters.counter;$("htmlCode").value=s.html;$("cssCode").value=s.css;$("jsCode").value=s.js;$("runStatus").textContent="Ready to run"}
+function applyGeneratedCode(lang,code){const l=lang.toLowerCase();let target='jsCode';if(l==='html'||l==='htm')target='htmlCode';else if(l==='css')target='cssCode';else if(l==='javascript'||l==='js'||l==='mjs')target='jsCode';else if(l==='json'){target='jsCode';code='// JSON output from CodeGPT\nconst data = '+code+';\nconsole.log(data);'}$(target).value=code;showMode('code');switchEditor(target==='htmlCode'?'html':target==='cssCode'?'css':'js');$('runStatus').textContent='Code from assistant · review before running';}
+function saveCode(){try{localStorage.setItem('codegpt-code-lab-v1',JSON.stringify({html:$("htmlCode").value,css:$("cssCode").value,js:$("jsCode").value,starter:$("starterSelect").value}))}catch{}}
+function restoreCode(){try{const saved=JSON.parse(localStorage.getItem('codegpt-code-lab-v1')||'null');if(saved&&typeof saved==='object'){if(typeof saved.html==='string')$("htmlCode").value=saved.html;if(typeof saved.css==='string')$("cssCode").value=saved.css;if(typeof saved.js==='string')$("jsCode").value=saved.js;if(typeof saved.starter==='string'&&$("starterSelect").querySelector('option[value="'+saved.starter+'"]'))$("starterSelect").value=saved.starter;return true}}catch{}return false}
+function loadStarter(key){const s=starters[key]||starters.counter;$("htmlCode").value=s.html;$("cssCode").value=s.css;$("jsCode").value=s.js;$("runStatus").textContent="Ready to run";saveCode();runProject()}
 function runProject(){const html=$("htmlCode").value,css=$("cssCode").value,js=$("jsCode").value;const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'</style></head><body>'+html+'<script>try{'+js+'}catch(error){document.body.insertAdjacentHTML("beforeend","<pre id=error></pre>");document.querySelector("#error").textContent=error.stack||error.message}<\/script></body></html>';$("previewFrame").srcdoc=doc;$("runStatus").textContent="Preview updated"}
 function switchEditor(name){document.querySelectorAll(".editor-tab").forEach(b=>b.classList.toggle("active",b.dataset.editor===name));document.querySelectorAll(".code-input").forEach(el=>el.classList.toggle("active",el.id===({html:"htmlCode",css:"cssCode",js:"jsCode"}[name])))}
 $("starterSelect").addEventListener("change",e=>loadStarter(e.target.value));$("resetCode").onclick=()=>loadStarter($("starterSelect").value);$("runCode").onclick=runProject;document.querySelectorAll(".editor-tab").forEach(b=>b.onclick=()=>switchEditor(b.dataset.editor));
 function showMode(mode){const coding=mode==="code";$("codeLab").style.display=coding?"flex":"none";document.querySelector(".conversation").style.display=coding?"none":"flex";$("assistantTab").style.borderBottomColor=coding?"transparent":"#6e9bd1";$("codeTab").style.borderBottom=coding?"2px solid #6e9bd1":"2px solid transparent";$("assistantTab").style.color=coding?"#8291a5":"#e4ebf4";$("codeTab").style.color=coding?"#e4ebf4":"#8291a5";if(coding&&$("runStatus").textContent==="Not run yet")runProject()}
-$("assistantTab").onclick=()=>showMode("assistant");$("codeTab").onclick=()=>showMode("code");loadStarter("counter");\nfetch(AI_API+"/health").then(r=>r.json()).then(d=>{$("aiConnection").textContent=d.configured?"Connected":"Needs API key";$("aiConnection").style.color=d.configured?"#72c49a":"#e2b36e"}).catch(()=>{$("aiConnection").textContent="Offline";$("aiConnection").style.color="#e2a07b"});
+$("assistantTab").onclick=()=>showMode("assistant");$("codeTab").onclick=()=>showMode("code");loadStarter("counter");
+restoreCode();
+runProject();
+["htmlCode","cssCode","jsCode"].forEach(id=>$(id).addEventListener("input",()=>{saveCode();$("runStatus").textContent="Edits saved locally · click Run to refresh preview"}));
+fetch(AI_API+"/health").then(r=>r.json()).then(d=>{$("aiConnection").textContent=d.configured?"Connected":"Needs API key";$("aiConnection").style.color=d.configured?"#72c49a":"#e2b36e"}).catch(()=>{$("aiConnection").textContent="Offline";$("aiConnection").style.color="#e2a07b"});
 
 </script>
 </body></html>
