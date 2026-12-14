@@ -12,14 +12,14 @@ main{display:flex;flex-direction:column;min-width:0}.topbar{height:64px;border-b
 @media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 18px}.content{padding-top:38px}.intro h1{font-size:23px}}
 </style></head>
 <body><div class="app">
-<aside class="sidebar"><div class="brand"><div class="mark">W</div><div><strong>WrongGPT</strong><small>RESEARCH PREVIEW</small></div></div><button class="new" id="newChat">＋ &nbsp; New conversation</button><div class="side-label">RECENT</div><div class="history active">Untitled conversation</div><div class="history">A question about science</div><div class="history">Notes and explanations</div><div class="side-note">WrongGPT Preview<br>Model WG-4 · Experimental<br><br>Responses may be inaccurate, incomplete, or entirely fabricated.</div></aside>
+<aside class="sidebar"><div class="brand"><div class="mark">W</div><div><strong>WrongGPT</strong><small>RESEARCH PREVIEW</small></div></div><button class="new" id="newChat">＋ &nbsp; New conversation</button><div class="side-label">RECENT</div><div class="history active">Untitled conversation</div><div class="history">A question about science</div><div class="history">Notes and explanations</div><div class="side-note">WrongGPT Preview<br>Model WG-4 · Experimental<br><br>Responses are generated locally and may be inaccurate or incomplete.</div></aside>
 <main><header class="topbar"><div class="model">WG-4 <span>▾ &nbsp; General purpose</span></div><div class="preview">● PREVIEW</div></header>
-<section class="content"><div class="intro" id="intro"><div class="orb">W</div><h1>What can I help you figure out?</h1><p>A conversational assistant for questions, ideas, and questionable conclusions.</p></div>
+<section class="content"><div class="intro" id="intro"><div class="orb">W</div><h1>What can I help you figure out?</h1><p>A general-purpose assistant for exploring questions, developing ideas, and working through problems.</p></div>
 <div class="chat" id="chat"></div>
 <div class="composer"><textarea id="question" rows="2" placeholder="Message WrongGPT..." aria-label="Message WrongGPT"></textarea><div class="compose-bottom"><span class="hint">Enter to send · Shift + Enter for a new line</span><button class="send" id="send">Send ↑</button></div></div>
 <div class="suggestions" id="suggestions"><button class="suggest">Explain something complicated</button><button class="suggest">Help me brainstorm</button><button class="suggest">Settle a debate</button></div>
-<div class="disclaimer">WrongGPT is a satirical demo. Responses are generated locally and may be deliberately inaccurate.<br>Do not rely on outputs for factual, medical, legal, financial, or safety decisions.</div></section>
-<div class="footer">WRONGGPT · EXPERIMENTAL LANGUAGE MODEL SIMULATION · NO EXTERNAL AI SERVICE CONNECTED</div></main></div>
+<div class="disclaimer">WrongGPT is an experimental assistant interface. Responses are generated locally and may be inaccurate or incomplete.<br>Do not rely on outputs for factual, medical, legal, financial, or safety decisions.</div></section>
+<div class="footer">WRONGGPT · EXPERIMENTAL ASSISTANT · LOCAL RESPONSE ENGINE</div></main></div>
 <script>
 const $=id=>document.getElementById(id);
 const starters=['Explain something complicated','Help me brainstorm','Settle a debate'];
